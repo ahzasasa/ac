@@ -1177,3 +1177,14 @@ h1, h2, h3, h4, .hud-brand, .pixel-btn, .node-badge, .quest-id {
         grid-template-columns: 1fr;
     }
 }
+
+.inspector-panel p,
+.rpg-textbox p,
+.modal-content p,
+.visi-banner p,
+.exp-rpg-card p,
+.proker-desc,
+.fase-list span {
+    text-align: justify;
+    text-justify: inter-word;
+}

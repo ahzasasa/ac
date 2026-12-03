@@ -1188,3 +1188,17 @@ h1, h2, h3, h4, .hud-brand, .pixel-btn, .node-badge, .quest-id {
     text-align: justify;
     text-justify: inter-word;
 }
+
+.console-arrows {
+    display: flex;
+    gap: 8px;
+}
+
+.console-arrows .pixel-btn {
+    font-size: 1.1rem;
+    line-height: 1;
+    padding: 6px 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}

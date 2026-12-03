@@ -166,32 +166,36 @@ document.addEventListener('DOMContentLoaded', () => {
     const progName = document.getElementById('progName');
     const progSummary = document.getElementById('progSummary');
     const progRewards = document.getElementById('progRewards');
+    const prevProgBtn = document.getElementById('prevProg');
+    const nextProgBtn = document.getElementById('nextProg');
 
     function updateConsole(idx) {
-        const p = programStages[idx];
+        const clampedIdx = Math.max(0, Math.min(idx, programStages.length - 1));
+        const p = programStages[clampedIdx];
         if (!p || !progTier) return;
+
+        progIndex = clampedIdx;
         progTier.textContent = p.tier;
         progName.textContent = p.name;
         progSummary.textContent = p.summary;
         progRewards.innerHTML = p.rewards.map(r => `<span>${r}</span>`).join('');
     }
 
-    updateConsole(progIndex);
-
-    const prevProgBtn = document.getElementById('prevProg');
-    const nextProgBtn = document.getElementById('nextProg');
+    updateConsole(0);
 
     if (prevProgBtn) {
         prevProgBtn.addEventListener('click', () => {
-            progIndex = (progIndex - 1 + programStages.length) % programStages.length;
-            updateConsole(progIndex);
+            if (progIndex > 0) {
+                updateConsole(progIndex - 1);
+            }
         });
     }
 
     if (nextProgBtn) {
         nextProgBtn.addEventListener('click', () => {
-            progIndex = (progIndex + 1) % programStages.length;
-            updateConsole(progIndex);
+            if (progIndex < programStages.length - 1) {
+                updateConsole(progIndex + 1);
+            }
         });
     }
 
@@ -200,7 +204,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalHeading = document.getElementById('modalHeading');
     const modalContent = document.getElementById('modalContent');
     const closeModalBtn = document.getElementById('closeModal');
-    // Modal Sistem Kerja
     const openSistemKerjaBtn = document.getElementById('openSistemKerjaBtn');
     if (openSistemKerjaBtn) {
         openSistemKerjaBtn.addEventListener('click', () => {

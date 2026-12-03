@@ -771,13 +771,13 @@ h1, h2, h3, h4, .hud-brand, .pixel-btn, .node-badge, .quest-id {
 }
 
 .node-cream {
-    background-color: var(--cream-bg);
+    background-color: var(--white);
     color: var(--navy-main);
 }
 
 .node-navy {
     background-color: var(--sky-blue);
-    color: var(--pixel-black);
+    color: var(--white);
 }
 
 .node-gold {
@@ -1201,4 +1201,185 @@ h1, h2, h3, h4, .hud-brand, .pixel-btn, .node-badge, .quest-id {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+}
+
+/* SISTEM KERJA */
+.sistem-kerja-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+.sk-slot {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 22px;
+    min-height: 66px;
+    text-align: left;
+    width: 100%;
+}
+
+.sk-slot-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.sk-slot .skill-lvl {
+    font-size: 0.78rem;
+    padding: 6px 10px;
+    flex-shrink: 0;
+}
+
+.sk-slot .skill-name {
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+.sk-arrow {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.85rem;
+    color: var(--navy-main);
+    flex-shrink: 0;
+}
+
+.sk-intro-box {
+    background-color: var(--cream-bg);
+    padding: 22px 24px;
+    margin-bottom: 18px;
+}
+
+.sk-intro-box p {
+    margin: 0;
+    font-size: 1.35rem;
+    line-height: 1.45;
+    color: var(--navy-main);
+    font-weight: bold;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+@media (max-width: 640px) {
+    .sk-slot .skill-lvl {
+        font-size: 0.62rem;
+    }
+    .sk-slot .skill-name {
+        font-size: 0.66rem;
+    }
+}
+
+/* VISI, MISI */
+.quest-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.visi-side-card {
+    background-color: var(--cream-bg);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.visi-quote {
+    margin: 16px 0 0 0;
+    font-size: 1.45rem;
+    line-height: 1.45;
+    color: var(--navy-main);
+    font-weight: bold;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+.visi-footer-tag {
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 2px dashed var(--pixel-black);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.56rem;
+    color: var(--gold-amber);
+}
+
+.misi-console-text {
+    font-size: 1.3rem;
+    line-height: 1.45;
+    color: var(--cream-bg);
+    text-align: justify;
+    text-justify: inter-word;
+    margin-top: 10px;
+}
+
+@media (max-width: 780px) {
+    .quest-split {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* BUDAYA, NILAI ORGANISASI */
+.nilai-budaya-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    align-items: stretch;
+    position: relative;
+}
+
+.nilai-budaya-split::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    background-color: var(--pixel-black);
+}
+
+.nb-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.nb-box-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    flex-grow: 1;
+}
+
+.nb-slot {
+    min-height: 92px;
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+}
+
+.nb-slot .skill-name {
+    line-height: 1.4;
+}
+
+@media (max-width: 820px) {
+    .nilai-budaya-split {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .nilai-budaya-split::after {
+        display: none;
+    }
+
+    .nb-column:first-child {
+        padding-bottom: 24px;
+        border-bottom: 4px solid var(--pixel-black);
+    }
 }

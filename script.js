@@ -314,7 +314,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // modal aspirasi
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzVaNwrNJiZaENfXuV6mUJyg8lxt8pHKPw2nMjLBcszK94uOqR7Z3JXBlwdYLDf_UEvrg/exec';
     const openAspirasiModalBtn = document.getElementById('openAspirasiModal');
+
     if (openAspirasiModalBtn) {
         openAspirasiModalBtn.addEventListener('click', () => {
             openModal(
@@ -330,9 +332,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const form = document.getElementById('rpgAspirasiForm');
             if (form) {
-                form.addEventListener('submit', (e) => {
+                form.addEventListener('submit', async (e) => {
                     e.preventDefault();
-                    modalContent.innerHTML = `<p><strong>TERIMA KASIH, YA!</strong><br>Aspirasimu berhasil disimpan ke dalam catatan Arunika Cakrawala. Terima kasih telah ikut menyinari sesama!</p>`;
+                    const nama = form.querySelector('input').value.trim() || 'Anonim';
+                    const aspirasi = form.querySelector('textarea').value.trim();
+                    const submitBtn = form.querySelector('button[type="submit"]');
+
+                    if (!aspirasi) return;
+
+                    submitBtn.textContent = 'MENGIRIM...';
+                    submitBtn.disabled = true;
+
+                    try {
+                        await fetch(SCRIPT_URL, {
+                            method: 'POST',
+                            mode: 'no-cors',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ nama, aspirasi })
+                        });
+                        modalContent.innerHTML = `<p><strong>TERIMA KASIH, YA!</strong><br>Aspirasimu berhasil disimpan ke dalam catatan Arunika Cakrawala. Terima kasih telah ikut menyinari sesama!</p>`;
+                    } catch (err) {
+                        submitBtn.textContent = 'KIRIM ASPIRASI';
+                        submitBtn.disabled = false;
+                        alert('Gagal mengirim aspirasi, silakan coba lagi.');
+                    }
                 });
             }
         });

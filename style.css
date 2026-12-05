@@ -1383,3 +1383,58 @@ h1, h2, h3, h4, .hud-brand, .pixel-btn, .node-badge, .quest-id {
         border-bottom: 4px solid var(--pixel-black);
     }
 }
+
+/* layout timses */
+.timses-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    align-items: stretch;
+}
+
+.member-card {
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+}
+
+.member-photo-box {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border: 3px solid var(--pixel-black);
+    margin: 10px 0 12px 0;
+    background-color: var(--cream-bg);
+}
+
+.member-photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+}
+
+.member-card h4 {
+    font-size: 0.72rem;
+    line-height: 1.45;
+    margin-bottom: 6px;
+}
+
+.member-quote {
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+@media (max-width: 960px) {
+    .timses-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    .timses-grid {
+        grid-template-columns: 1fr;
+    }
+}
